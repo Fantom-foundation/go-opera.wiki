@@ -9,7 +9,7 @@ Each epoch is sealed when one of the below conditions is satisfied:
 - At least one cheater is confirmed in this block
 - Epoch sealing is requested by the NodeDriver contract
 
-When an epoch gets sealed, its inner epoch indexes
+When an epoch gets sealed, its inner epoch index
 get pruned, and new events of the sealed epochs are ignored. 
 Each epoch is forming a separate DAG, and thus parents from other epochs are not allowed.
 
@@ -24,7 +24,7 @@ A note for experienced readers:
 > state of a previous epoch. Due to the aBFT consensus, the state is final unless more
 > than 1/3W are Byzantine,
 > so it may be safely assumed that new events for an already sealed epoch won't bring any new
-> information (i.e. alter events order). It wouldn't be possible to prune old indexes
+> information (i.e. alter events order). It wouldn't be possible to prune old index
 > (or whole events)
 > with a monolith DAG, because event's parent could be from any past event,
 > so we would always need to keep all the indexes in DB, or implement the complex
