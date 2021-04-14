@@ -32,15 +32,14 @@ Hence the P2P protocol exchanges DAGs of events, but not the blocks.
 
 ## DAG streams
 
-#### Lamport indexes example
+#### Lamport timestamp example
 
 To understand how DAG streams work, it's useful to first understand the Lamport timestamps.
 
 By definition:  
-If parents list is not empty, then Lamport timestamp is `max(parent’s {Lamport time}s) + 1`, else `1`.
+If parents list is not empty, then Lamport timestamp of an event v, denoted by LS(v) is `max{LS(u) | u is a parent of v} + 1`. Otherwise, LS(v) is `1`.
 
-Sorting of events by Lamport timestamp results into a partial ordering where events parents always get ordered before
-the children.
+Events form a partial ordering by the Lamport timestamps as parents are always sorted before their children. That is, LS(u) is smaller than LS(v) if u is a parent of v.
 
 This property is especially useful for downloading events, as it allows
 downloader to request events from a peer in an order in which the events may be connected, knowing only event IDs.

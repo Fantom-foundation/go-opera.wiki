@@ -25,8 +25,8 @@ This is done by the aBFT [consensus](Lachesis) algorithm.
 -   event.GasPowerLeft - amount of not spent validator's gas power for each gas power window,
     after connection of this event (see [gas_power](Gas-Power)).
 -   event.GasPowerUsed - amount of spent validator's gas power in this event (see [gas_power](Gas-Power)).
--   event.Lamport - Lamport time. If parents list is not empty, then `max(parent’s {Lamport time}s) + 1`
-                                  , else `1`.
+-   event.Lamport - Lamport timestamp. If parents list is not empty, then Lamport timestamp of an event v,
+denoted by LS(v) is `max{LS(u) | u is a parent of v} + 1`. Otherwise, LS(v) is `1`
 -   event.CreationTime - UnixNano timestamp. Specified by the creator of event.
                          Cannot be lower than creation time of self-parent (if self-parent exists).
                          CAN be too-far-in-future, or too-far-in-past.
