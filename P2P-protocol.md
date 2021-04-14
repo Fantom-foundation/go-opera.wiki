@@ -3,7 +3,7 @@
 The section describes a p2p protocol used in the current implementation to aim for:
 
 -   low-latency event propagation
--   fast initial download of events
+-   fast initial fetching of events
 -   tolerance to fork-events
 
 Although this p2p protocol works in the same manner like existing p2p protocols for
@@ -13,16 +13,14 @@ structure of Lachesis.
 The protocol's algorithm includes 2 mechanisms which complement each other:
 
 - DAG streams: Peers request ordered chunks of events from each other by specifying a lexicographic selector.
-DAG streams are primarily active during initial events download.
+DAG streams are primarily active during initial events fetching.
 - Event broadcasts: just after event connection, the node broadcasts the connected event to the interested peers.
 Broadcasting events to peers is primarily active when node has already synced up.
 
 P2P protocol is a “transport” level in which events are delivered and exchanged by peers. This P2P layer doesn’t depend on a consensus algorithm.
 It is not necessary for a node to know which peer delivers which event, as long as these events are valid and signed.
 
-## Common misconceptions
-
-#### Nodes don't exchange the blocks
+###### Nodes don't exchange the blocks
 
 In Lachesis consensus, blocks are not exchanged but calculated independently on each node from events.
 
@@ -41,14 +39,14 @@ If parents list is not empty, then Lamport timestamp of an event v, denoted by L
 
 Events form a partial ordering by the Lamport timestamps as parents are always sorted before their children. That is, LS(u) is smaller than LS(v) if u is a parent of v.
 
-This property is especially useful for downloading events, as it allows
-downloader to request events from a peer in an order in which the events may be connected, knowing only event IDs.
+This property is especially useful for fetching events, as it allows
+a downloader to request events from a peer in an order in which the events may be connected, knowing only event IDs.
 
 <img src="./images/lamport1.png" width="500">
 
-#### DAG streams downloading
+#### DAG fetching and streaming
 
-The DAG steams protocol is very simple. It is similar to downloading files:
+The DAG streams protocol is very simple. It is similar to fetching files:
 
 <img src="./images/dagstream1.png" width="1164">
 
