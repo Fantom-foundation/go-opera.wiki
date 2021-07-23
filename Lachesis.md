@@ -150,25 +150,27 @@ This is the core property of Lachesis consensus algorithm.
 
 ```go
 function decideRoots
-    for x range roots: lowestNotDecidedFrame + 1 to up
-        for y range roots: x.frame + 1 to up
-            if x.root == false OR y.root == false OR x.frame >= y.frame
-                continue
+    for x range roots from lastDecidedFrame + 1
+        for y range roots from all frames greater than x.frame
+            // y is a root which votes, x is a voting subject root
             round = y.frame - x.frame
             if round == 1
-                y.vote[x] = see(x, y)
-                x.candidate = nil
+                // y votes positively if x forkless causes y
+                y.vote[x] = forklessCause(x, y)
             else
-                prevVoters = getRoots(y.frame-1) // contains at least {QUORUM} events, from definition of root
+                prevRoots = getRoots(y.frame-1) // contains at least {QUORUM} events, according to the root definition
             
-                yesVotes
-                noVotes
-                for prevVoter range prevVoters
-                    if forklessCause(x, prevVoter) == TRUE
-                        yesVotes = yesVotes + prevVoter's STAKE
-                    else
-                        noVotes = noVotes + prevVoter's STAKE
-                // if the number of votes TRUE equals number of votes FALSE then a result vote is TRUE)
+                yesVotes = 0
+                noVotes = 0
+                for prevRoot range prevRoots
+                    if forklessCause(prevRoot, y) == TRUE
+                        // count number of positive and negative votes
+                        // for x from roots which forkless cause y
+                        if prevRoot.vote[x] == TRUE
+                            yesVotes = yesVotes + prevRoot.creator.stake
+                        else
+                            noVotes = noVotes + revRoot.creator.stake
+                // y votes likes a majority of roots from previous frame which forkless cause y
                 y.vote[x] = (yesVotes - noVotes) >= 0
                 if yesVotes >= QUORUM
                     x.candidate = TRUE // decided as a candidate
@@ -179,7 +181,7 @@ function decideRoots
                     decidedRoots[x.validator] = x
                     break
 ```
-In the above algorithm, voters are validators. Validators are sorted by their stake amount first, and by their ID second. This sorting doesn't influence stakers' rewards, nor give any other advantage.
+In the above algorithm, voters are validators. Validators are sorted by their stake amount first, and by their ID second. This sorting doesn't influence validators' rewards, nor give any other advantage.
 
 Atropos is chosen as a first {decided as candidate} root, where "first" uses the order above.
 It is worth noting that Atropos may be decided when not all the roots on a frame are decided - it allows to
@@ -200,11 +202,11 @@ function chooseAtropos
 Here, a brief explanation of the algorithm and the coloring is shown as follows:
 - If a root has received V>=```QUORUM``` votes for a color,
 then for any other root on next frame, its
-```prevVoters``` (contains at least ```QUORUM``` events, from definition of root)
-will overlap with V, and resulting overlapping will contain more than 1/2 of the ```prevVoters```.
+```prevRoots``` (contains at least ```QUORUM``` events, according to the root definition)
+will overlap with V, and resulting overlapping will contain more than 1/2 of the ```prevRoots```.
 It's crucial that ```QUORUM``` is 2/3W+1, not just 2/3W. The condition implies that ALL the roots on next frame will vote for the same color unanimously.
 - A malicious validator may have multiple roots on the same frame (due to forks).
-But due to the ```forklessCause``` relation and that no more than 1/3W are Byzantine, no more than one of the roots may be voted YES. The algorithm assigns a color only in round >= 2, so ```prevVoters``` will be "filtered"
+But due to the ```forklessCause``` relation and that no more than 1/3W are Byzantine, no more than one of the roots may be voted YES. The algorithm assigns a color only in round >= 2, so ```prevRoots``` will be "filtered"
 by ```forklessCause``` relation, to prevent deciding differently due to forks.
 - If a root has received at least one YES vote, then it exists in the graph.
 Non-existing events (from an offline validator) will be decided NO unanimously.
