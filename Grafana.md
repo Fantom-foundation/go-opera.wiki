@@ -123,7 +123,7 @@ Grafana is now set up to read data from InfluxDB. Now you need to create a dashb
 
 ![Grafana Import](images/grafana_import.png?raw=true "Grafana Import")
 
-For a Opera monitoring dashboard, copy the ID of [this dashboard](https://grafana.com/grafana/dashboards/13877) and paste it in the "Import page" in Grafana. After saving the dashboard, it should look like this:
+For a Opera monitoring dashboard, you can download the built-in [JSON template](files/Fantom_Dashboard.json) and upload it in the "Import page" in Grafana. After saving the dashboard, it should look like this:
 
 ![Grafana Dashboard](images/grafana_dashboard.png?raw=true "Grafana Dashboard")
 
