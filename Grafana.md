@@ -72,7 +72,7 @@ InfluxDB is running and configured to store metrics from Opera.
 After setting up database, we need to enable metrics collection in Opera. Pay attention to METRICS AND STATS OPTIONS in `opera --help`. Multiple options can be found there, in this case we want Opera to push data into InfluxDB. Basic setup specifies endpoint where InfluxDB is reachable and authentication for the database.
 
 ```
-nohup ./build/opera --genesis testnet.g --gcmode=full --metrics --metrics.influxdb --metrics.influxdb.database "opera" --metrics.influxdb.username "opera" --metrics.influxdb.password "chosenpassword" &
+nohup ./build/opera --genesis mainnet.g --metrics --metrics.influxdb --metrics.influxdb.database "opera" --metrics.influxdb.username "opera" --metrics.influxdb.password "chosenpassword" &
 ```
 
 You can verify that Opera is successfully pushing data, for instance by listing metrics in database. In InfluxDB shell:
