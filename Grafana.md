@@ -4,7 +4,7 @@ This tutorial will help you set up monitoring for your Opera node so you can bet
 
 ## PREREQUISITES
 
-- You should already be running an instance of Opera.
+- You should already be [running an instance of Opera](https://github.com/Fantom-foundation/go-opera/wiki/Running-a-Fantom-node).
 - Most of the steps and examples are for linux environment, basic terminal knowledge will be helpful
 
 ## MONITORING STACK
