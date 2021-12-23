@@ -92,7 +92,7 @@ $ echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc
 $ sudo apt update
 $ sudo apt install grafana
 $ sudo systemctl enable grafana-server
-$ udo systemctl start grafana-server
+$ sudo systemctl start grafana-server
 ```
 
 When you've got Grafana running, it should be reachable at `localhost:3000`. Use your preferred browser to access this path, then login with the default credentials (user: admin and password: admin). When prompted, change the default password and save.
