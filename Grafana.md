@@ -34,6 +34,7 @@ $ sudo apt-get install influxdb -y
 $ sudo systemctl unmask influxdb.service
 $ sudo systemctl enable influxdb
 $ sudo systemctl start influxdb
+$ sudo apt install influxdb-client
 ```
 
 After successfully installing InfluxDB, make sure it's running on background. By default, it is reachable at `localhost:8086`. Before using influx client, you have to create new user with admin privileges. This user will serve for high level management, creating databases and users.
