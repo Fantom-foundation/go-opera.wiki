@@ -1,5 +1,7 @@
 Here is a list of technical papers, published online related to Lachesis and Fantom's research on Consensus:
 
+[Lachesis: Scalable Asynchronous BFT on DAG Streams (4 August 2021)](https://arxiv.org/abs/2108.01900)
+
 [Fantom: A scalable framework for asynchronous distributed systems (22 October 2018)](https://arxiv.org/abs/1810.10360)
 
 [ONLAY: Online Layering for scalable asynchronous BFT system (13 May 2019)](https://arxiv.org/abs/1905.04867)

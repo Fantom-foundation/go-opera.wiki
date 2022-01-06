@@ -183,6 +183,8 @@ function decideRoots
 ```
 In the above algorithm, voters are validators. Validators are sorted by their stake amount first, and by their ID second. This sorting doesn't influence validators' rewards, nor give any other advantage.
 
+## Atropos
+
 Atropos is chosen as a first {decided as candidate} root, where "first" uses the order above.
 It is worth noting that Atropos may be decided when not all the roots on a frame are decided - it allows to
 decide frames much earlier when there's a lot of validators, and hence reduce TTF (time to finality).
@@ -216,7 +218,7 @@ and hence it cannot become Atropos.
 - It would be possible to add a round with pseudo-random votes every C's round,
 though it may bring unnecessary complexity.
 
-## Atropos calculation example
+### Atropos calculation example
 
 The following example can be launched by the command ```go test ./abft -run TestLachesisRandomRoots -v``` in lachesis-base repo.
 

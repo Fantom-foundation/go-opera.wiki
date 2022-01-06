@@ -146,7 +146,7 @@ Returns:
 
 #### abft_getEpochUptime
 
-return information about validator epoch downtime.
+return information about validator epoch uptime.
 
 Parameters:
 * Int - validatorID

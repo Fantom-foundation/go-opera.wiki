@@ -34,6 +34,8 @@ A note for experienced readers:
 
 <img src="./images/epoch1.png" width="700px">
 
+Learn more about Atropos event blocks in [Lachesis aBFT consensus](Lachesis). 
+
 ## Validators group
 
 Validators are specified by the NodeDriver contract.
