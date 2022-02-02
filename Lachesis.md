@@ -53,7 +53,7 @@ Unlike sync BFT (like pBFT), Lachesis do not use new events in current election,
 ```subgraph of event A``` - graph which contains events which ```A``` observes.
 In other words, it's a graph which contains only ```event A``` and ```A's ancestors```.
 
-```Quorum``` - the quorum is defined as 2/3W+1, where W is the total validation stake.
+```Quorum``` - the quorum is defined as 2/3W+1, where W is the total weight of validators.
 ```go
 QUORUM=TotalStake*2/3 + 1
 ```
@@ -82,30 +82,6 @@ An event is called a root, if it is forkless caused by ```QUORUM``` roots of pre
 The root starts new frame. For every event, its frame number is no smaller than self-parent's frame number.
 The lowest possible frame number is ```1```.
 
-func (p *Orderer) calcFrameIdx(e dag.Event, checkOnly bool) (selfParentFrame, frame idx.Frame) {
-	selfParentFrame = idx.Frame(0)
-	if e.SelfParent() != nil {
-		selfParentFrame = p.input.GetEvent(*e.SelfParent()).Frame()
-	}
-
-	// Note: we cannot "skip" frames and also we must check that event is caused by 2/3W+1 roots at F, even if one
-	// of the parents has a frame >= F+1
-	// The reason of those checks is that "forkless caused" relation isn't transitive in a case if there's at least one
-	// cheater
-
-	maxFrameToCheck := selfParentFrame + 100
-	if checkOnly {
-		maxFrameToCheck = e.Frame()
-	}
-
-	var f idx.Frame
-	for f = selfParentFrame; f < maxFrameToCheck && p.forklessCausedByQuorumOn(e, f); f++ {
-	}
-	if f == 0 {
-		f = 1
-	}
-	return selfParentFrame, f
-}
 A validator can decide new root and frame on an event, based on the following requirements:
 ```go
 // calculate frame number
@@ -120,11 +96,12 @@ A note for experienced readers:
 Their intuition may be described as below:
 > 
 > Similar to separation of an election into rounds, the graph gets separated into frames.
-Roots on a frame participate in election of all the roots on prior frames.
-Roots could be seen as virtual voters on a frame,
-which either DIRECTLY vote FOR/AGAINST roots on previous frame, or
-vote FOR/AGAINST a root on a past frame
-AS MAJORITY OF observed votes from roots on previous frame.
+Roots on a frame participate in election of all the roots on prior frames. 
+> If X(r1, r2) is a relation between roots, then
+roots could be seen as virtual voters on a frame,
+where each root r may vote for either roots on previous frame (1), or for roots on frames prior to previous frame (2).
+> For case (1), r votes FOR/AGAINST according to the relation X(r, rootToVoteFor).
+> For case (2), r votes AS MAJORITY OF votes from related roots on previous frame.
 
 #### Example of roots
 
@@ -167,10 +144,10 @@ function decideRoots
                         // count number of positive and negative votes
                         // for x from roots which forkless cause y
                         if prevRoot.vote[x] == TRUE
-                            yesVotes = yesVotes + prevRoot.creator.stake
+                            yesVotes = yesVotes + prevRoot.creator.weight
                         else
-                            noVotes = noVotes + revRoot.creator.stake
-                // y votes likes a majority of roots from previous frame which forkless cause y
+                            noVotes = noVotes + revRoot.creator.weight
+                // y votes like a majority of roots from previous frame which forkless cause y
                 y.vote[x] = (yesVotes - noVotes) >= 0
                 if yesVotes >= QUORUM
                     x.candidate = TRUE // decided as a candidate
@@ -181,11 +158,11 @@ function decideRoots
                     decidedRoots[x.validator] = x
                     break
 ```
-In the above algorithm, voters are validators. Validators are sorted by their stake amount first, and by their ID second. This sorting doesn't influence validators' rewards, nor give any other advantage.
+In the above algorithm, voters are validators. Validators are sorted by their weight first, and by their ID second. This sorting doesn't influence validators' rewards, nor give any other advantage.
 
 ## Atropos
 
-Atropos is chosen as a first {decided as candidate} root, where "first" uses the order above.
+Atropos is chosen as a first {decided as candidate} root, where "first" is defined according to the order above.
 It is worth noting that Atropos may be decided when not all the roots on a frame are decided - it allows to
 decide frames much earlier when there's a lot of validators, and hence reduce TTF (time to finality).
 
@@ -222,7 +199,7 @@ though it may bring unnecessary complexity.
 
 The following example can be launched by the command ```go test ./abft -run TestLachesisRandomRoots -v``` in lachesis-base repo.
 
-Network parameters of the example: 4 validators with equal stakes, and maximum number of parents is 2.
+Network parameters of the example: 4 validators with equal weights, and maximum number of parents is 2.
 
 #### ASCII scheme
 
@@ -560,10 +537,5 @@ But the decided colors will be the same (unless more than 1/3W are Byzantine).
 Once a new Atropos is decided, the new block will contain all the events in the subgraph of the Atropos, which were not included in the subgraphs of any previous Atroposes.
 
 The events in a block are ordered by Lamport time, then by event's hash. Ordering by Lamport time ensures that parents are ordered before their children.
-
-Block contains only ```MaxValidatorEventsInBlock``` highest events from each validator without forks (non-cheaters).
-The reason of the constraint is to prevent potentially infinite blocks.
-
-Block contains only events with transactions, in order to optimize retrieval of block transactions.
 
 <img src="./images/blocks1.png" width="700px">
