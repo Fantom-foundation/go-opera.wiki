@@ -54,7 +54,6 @@ Directly communicating with InfluxDB in its shell, you can create database and u
 
 ```
 create database opera
-create user opera with password choosepassword
 ```
 
 Verify created entries with:
