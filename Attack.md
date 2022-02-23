@@ -79,6 +79,21 @@ If a fork is observed by Atropos
 with the same sequence number, from the same validator),
  then the penalty is applied against the validator.
 
+If a fork is posted for a past epoch which was already sealed, then a `Misbehaviour proof` may be filed if a part of fork events is observed
+in an epoch which is not older than `MaxLiableEpochs`.
+
+An attacker may buy private keys of old validators who have already withdrawn stake, or for activate validators
+with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
+
+This way, the attacker will escape slashing by construction of the attack. Yet, it implies that misbehaviour is done in old epochs, which limits the damage:
+- Lachesis consensus is irreversible locally. Even if double-signed votes (for a past or current epoch) imply that a different
+  Atropos must be calculated, the node will continue to accept the first calculated Atropos. Moreover, go-opera node doesn't
+  have technical means to re-evaluate past Atroposes.
+  Thus, this attack will affect only nodes that were syncing from scratch the affected epoch during or after the attack.
+- Periodically recent epochs get included into new genesis files (more often than `MaxLiableEpochs`). If an attack will breach voting for a past epoch
+  and node is syncing the said epoch for the first time,
+  it won't affect the node if it uses a genesis file where the affected epoch is included into genesis state.
+
 #### Denial of Service
 
 We are a leaderless system requiring 2/3W participation. An adversary
@@ -128,3 +143,7 @@ implementations to be plug and play, given the modular architecture
 design. Since we aren’t focusing on tightly coupled architecture, it
 means we could implement XMSS and DILITHIUM (and something new we
 haven’t announced yet).
+
+#### LLR attacks
+
+See [LLR page](LLR).

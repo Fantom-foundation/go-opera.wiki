@@ -32,8 +32,11 @@ denoted by LS(v) is `max{LS(u) | u is a parent of v} + 1`. Otherwise, LS(v) is `
                          CAN be too-far-in-future, or too-far-in-past.
 -   event.MedianTime - UnixNano timestamp. Weighted median of highest observed events (their CreationTime) from each validator.
     Events from the cheater validators aren’t counted. This timestamp is used to protect against "too-far-in-future" and "too-far-in-past".
--   event.TxHash - Merkle tree root of event transactions.
+-   event.PayloadHash - hash of event.Transactions, event.MPs, event.BVs, event.EVs.
 -   event.Transactions - list of originated transactions.
+-   event.MPs - list of misbehaviour proofs.
+-   event.BVs - list of LLR block votes.
+-   event.EVs - list of LLR epoch votes.
 -   event.Sig - ECDSA256 secp256k1 validator's signature in the R/S format (64 bytes).
 
 #### Graph example
