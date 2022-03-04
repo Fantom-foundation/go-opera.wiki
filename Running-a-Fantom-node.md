@@ -8,7 +8,7 @@ https://docs.fantom.foundation/staking/how-to-run-a-validator-node
 
 ## Download snapshots:
 You may download one of the snapshots to set up a new node:
-https://docs.fantom.foundation/staking/run-a-read-only-node/snapshot-download
+https://docs.fantom.foundation/staking/snapshot-download
 
 These snapshots are available temporarily.
 
