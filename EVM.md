@@ -1,7 +1,7 @@
 ## EVM
 
 EVM in Opera works the same way as in Ethereum with the following exceptions:
-- 10% unspent gas gets spent as a disincentive to militate against excessive transaction gas limits (see examples below) [^1]
+- 10% of unspent gas gets spent as a disincentive to militate against excessive transaction gas limits (see examples below) [^1]
 - Transactions in blocks aren't necessarily sorted by gas price.
   Even though transactions in each event and in the txpool are sorted by gas price,
   events are sorted by their topological ordering in the DAG.
