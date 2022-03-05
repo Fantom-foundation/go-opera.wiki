@@ -74,8 +74,9 @@ with the same sequence number, from the same validator), then the penalty is app
 If a fork is posted for a past epoch which was already sealed, then a `Misbehaviour proof` may be filed if a part of fork events is observed
 in an epoch which is not older than `MaxLiableEpochs`.
 
-An attacker may acquire private keys from an old validator, who has already withdrawn stake, to activate validators
-with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
+An attacker may buy private keys of either:
+- old validators who have already withdrawn stake
+- active validators with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
 
 This way, the attacker will escape slashing by construction of the attack. Yet, it implies that misbehaviour is done in old epochs, which limits the damage:
 - Lachesis consensus is irreversible locally. Even if double-signed votes (for a past or current epoch) imply that a different

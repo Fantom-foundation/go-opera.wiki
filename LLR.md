@@ -144,8 +144,9 @@ Downloading of all messages (block votes, block records, and epoch votes/record 
 
 ##### Bribing past validators
 
-An attacker may buy private keys of old validators who have already withdrawn stake, or for activate validators
-with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
+An attacker may buy private keys of either:
+- old validators who have already withdrawn stake
+- active validators with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
 
 This way, the attacker will escape slashing by construction of the attack. Yet, it implies that misbehaviour is done in old epochs, which limits the damage:
 - LLR voting is irreversible locally. Even if a different record hash gets more weight, node will continue to accept only the first confirmed record hash.
