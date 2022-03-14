@@ -64,7 +64,9 @@ as a penalty for originating conflicting transactions.
 
 #### Bribery attack
 
-An adversary could bribe nodes to emit malicious fork events.
+An adversary could bribe nodes to emit malicious fork events. This is a common concern for existing PoS blockchains.
+However, Lachesis can avoid it.
+
 Since 2/3W participating nodes are required to create a new block in a malicious DAG,
 this would require the  adversary to bribe at least 2/3W+1 of all validators to begin a bribery attack.
 
@@ -74,18 +76,21 @@ with the same sequence number, from the same validator), then the penalty is app
 If a fork is posted for a past epoch which was already sealed, then a `Misbehaviour proof` may be filed if a part of fork events is observed
 in an epoch which is not older than `MaxLiableEpochs`.
 
+Here, a pseudo scenario on a PoS chain is presented. An attacker may acquire private keys from an old validator, who has already withdrawn stake, to activate validators
+with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
+This way, the attacker will be able to escape slashing by construction of the attack. 
+
 An attacker may buy private keys of either:
 - old validators who have already withdrawn stake
 - active validators with a condition that misbehaviour will be done only in epochs which are at least `MaxLiableEpochs` old.
 
-This way, the attacker will escape slashing by construction of the attack. Yet, it implies that misbehaviour is done in old epochs, which limits the damage:
-- Lachesis consensus is irreversible locally. Even if double-signed votes (for a past or current epoch) imply that a different
-  Atropos must be calculated, the node will continue to accept the first calculated Atropos. Moreover, go-opera node doesn't
-  have technical means to re-evaluate past Atroposes.
+However, such a misbehaviour can be avoided in Lachesis, as it can be only attempted in old epochs. More details are as follows:
+- Lachesis consensus is irreversible locally and so existing nodes won't be affected. Even in case double-signed votes (for a past or current epoch) can be attempted by
+  some dishonest nodes, those votes imply that a different Atropos must be calculated, the node will continue to accept the first calculated Atropos. 
+  Moreover, go-opera node doesn't have technical means to re-evaluate past Atroposes.
   Thus, this attack will affect only nodes that were syncing from scratch the affected epoch during or after the attack.
-- Periodically recent epochs get included into new genesis files (more often than `MaxLiableEpochs`). If an attack will breach voting for a past epoch
-  and node is syncing the said epoch for the first time,
-  it won't affect the node if it uses a genesis file where the affected epoch is included into genesis state.
+- New genesis files are periodically updated to include latest epochs (more often than `MaxLiableEpochs`).
+  If a new node uses an up-to-date genesis file, it won't be affected even though there were an attack on a past epoch.
 
 #### Denial of Service
 
