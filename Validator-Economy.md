@@ -35,6 +35,8 @@ by the governance contract at any time without hardfork.
 30% of transaction fees are burned. All transaction fees get burnt inside block processing, but the amount of fees for an epoch is sent to the SFC contract. The SFC contract adds 70% of burnt fees to rewards. The remaining 70% of transaction fees are
 distributed between validators proportional to their `transactions reward weight`.
 
+Note that all transaction fees get burnt inside block processing, but the amount of fees for an epoch is sent to the SFC contract. The SFC contract adds 70% of burnt fees to rewards. While settling a reward, SFC contract mints the rewards(it has an authority to do so via NodeDriver) which is equal to 70% of the original transaction fee.
+
 `Base rewards` = `epoch duration in second` * `base reward per second`.
 Base reward per second is controlled by the SFC contract.
 
