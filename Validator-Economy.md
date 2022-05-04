@@ -32,7 +32,7 @@ receive ~4 times smaller rewards in that epoch.
 Rewards distribution is fully controlled by the SFC contract. It's worth to mention that the SFC contract can be upgraded
 by the governance contract at any time without hardfork.
 
-30% of transaction fees is held by the SFC contract (those funds aren't used). Remaining 70% of transaction fees are
+30% of transaction fees are burned. All transaction fees get burnt inside block processing, but the amount of fees for an epoch is sent to the SFC contract. The SFC contract adds 70% of burnt fees to rewards. The remaining 70% of transaction fees are
 distributed between validators proportional to their `transactions reward weight`.
 
 `Base rewards` = `epoch duration in second` * `base reward per second`.
