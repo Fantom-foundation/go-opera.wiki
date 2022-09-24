@@ -1,14 +1,11 @@
-# MONITORING OPERA WITH INFLUXDB AND GRAFANA
-
+# Monitoring Opera with Influxdb and Grafana
 This tutorial will help you set up monitoring for your Opera node so you can better understand its performance and identify potential problems.
 
-## PREREQUISITES
-
+## Prerequisites
 - You should already be [running an instance of Opera](https://github.com/Fantom-foundation/go-opera/wiki/Running-a-Fantom-node).
 - Most of the steps and examples are for linux environment, basic terminal knowledge will be helpful
 
-## MONITORING STACK
-
+## Monitoring stack
 An Opera client collects lots of data which can be read in the form of a chronological database. To make monitoring easier, you can feed this into data visualisation software. There are multiple options available:
 
 - [Prometheus](https://prometheus.io/) (pull model)
@@ -20,8 +17,7 @@ An Opera client collects lots of data which can be read in the form of a chronol
 
 In this tutorial, we'll set up your Opera client to push data to **InfluxDB** to create a database and **Grafana** to create a graph visualisation of the data. Doing it manually will help you understand the process better, alter it, and deploy in different environments.
 
-## SETTING UP INFLUXDB
-
+## Setting up Influcdb
 First, let's download and install InfluxDB. Various download options can be found at [Influxdata release page](https://portal.influxdata.com/downloads/). Pick the one that suits your environment. You can also install it from a repository. For example in Debian 10.4 based distribution:
 
 ```sh
@@ -67,7 +63,7 @@ You cam leave InfluxDB shell by input `exit` into the command.
 
 InfluxDB is running and configured to store metrics from Opera.
 
-## PREPARING OPERA
+## Preparing Opera
 
 After setting up database, we need to enable metrics collection in Opera. Pay attention to METRICS AND STATS OPTIONS in `opera --help`. Multiple options can be found there, in this case we want Opera to push data into InfluxDB. Basic setup specifies endpoint where InfluxDB is reachable and authentication for the database.
 
@@ -82,7 +78,7 @@ use opera
 show measurements
 ```
 
-## SETTING UP GRAFANA
+## Setting up Grafana
 
 Next step is installing Grafana which will interpret data graphically. Follow installation process for your environment in Grafana documentation. Make sure to install OSS version if you don't want otherwise. Example installation steps for Debian 10.4 distributions using repository:
 
